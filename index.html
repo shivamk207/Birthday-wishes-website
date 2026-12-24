@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>A little world for Lovely 🎀</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎀</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,500&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="butterflies" aria-hidden="true"></div>
+
+<!-- WELCOME -->
+<div id="welcome">
+  <div class="welcome-card glass">
+    <div class="bow">🎀</div>
+    <h1 class="script" data-text="welcomeTitle"></h1>
+    <p class="w1" data-text="welcomeLine1"></p>
+    <p class="w2" data-text="welcomeLine2"></p>
+    <button class="btn" id="openWorld">Open Your Birthday World ✨</button>
+  </div>
+</div>
+
+<main id="world" inert>
+  <nav class="nav glass">
+    <a href="#countdown">Countdown</a><a href="#party">Cake</a><a href="#gallery">Photos</a>
+    <a href="#movie">Memories</a><a href="#wishes">Wishes</a><a href="#letter">Letter</a>
+  </nav>
+
+  <section id="countdown" class="reveal">
+    <p class="eyebrow">4 January 2027 · Sweet Sixteen</p>
+    <h2>Counting down to your day</h2>
+    <div class="clock" id="clock">
+      <div class="unit glass"><b id="cdD">0</b><span>Days</span></div>
+      <div class="unit glass"><b id="cdH">00</b><span>Hours</span></div>
+      <div class="unit glass"><b id="cdM">00</b><span>Minutes</span></div>
+      <div class="unit glass"><b id="cdS">00</b><span>Seconds</span></div>
+    </div>
+    <h3 class="arrived glow" id="arrived" hidden>IT'S YOUR SPECIAL DAY, LOVELY! 🎂</h3>
+  </section>
+
+  <section id="party" class="reveal">
+    <div class="balloons" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h2 class="script glow" data-text="cakeTitle"></h2>
+    <div class="cake" id="cake" aria-label="Birthday cake with candles">
+      <div class="candles"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="tier t1"><em>16</em></div>
+      <div class="tier t2"></div>
+      <div class="tier t3"></div>
+      <div class="plate"></div>
+    </div>
+    <button class="btn" id="wishBtn">Make a Wish ✨</button>
+    <p class="wish-msg script" id="wishMsg" aria-live="polite"></p>
+  </section>
+
+  <section id="gallery" class="reveal">
+    <p class="eyebrow">The scrapbook</p>
+    <h2>Little pieces of you</h2>
+    <div class="polaroids" id="polaroids"></div>
+  </section>
+
+  <section id="movie" class="reveal">
+    <p class="eyebrow">A birthday memory film</p>
+    <h2>Press play on the memories 🎥</h2>
+    <div class="cinema" id="cinema">
+      <div class="stage" id="stage"></div>
+      <button class="big-play" id="bigPlay" aria-label="Play memory film">▶</button>
+      <div class="bar" id="seek"><i id="progress"></i></div>
+      <div class="controls">
+        <button id="mvPlay">▶ Play</button>
+        <button id="mvReplay">↺ Replay</button>
+        <button id="mvFull">⛶ Full screen</button>
+        <span class="spacer"></span>
+        <button class="music-toggle">♫ Music</button>
+        <input class="volume" type="range" min="0" max="1" step="0.01" aria-label="Music volume">
+      </div>
+    </div>
+  </section>
+
+  <section id="wishes" class="reveal">
+    <p class="eyebrow">Tap every star</p>
+    <h2>Fourteen Little Wishes ⭐</h2>
+    <div class="night" id="night"></div>
+    <p class="count" id="starCount">0 of 14 wishes found</p>
+  </section>
+
+  <section id="letter" class="reveal">
+    <h2 class="script" data-text="letterIntro"></h2>
+    <button class="envelope" id="envelope" aria-label="Open the letter">
+      <span class="env-back"></span>
+      <span class="env-paper"><span>For Lovely ♡</span></span>
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="seal">♥</span>
+    </button>
+    <p class="hint" id="envHint">Tap the seal to open</p>
+    <article class="paper" id="paper" hidden><div data-text="letter"></div></article>
+  </section>
+
+  <section id="surprise">
+    <h2 class="stage1">Wait... There's One Last Thing! 👀</h2>
+    <div class="stage2">
+      <p class="script">Something special is waiting inside...</p>
+      <button class="gift" id="gift" aria-label="Open your final surprise">
+        <span class="lid"><span class="ribbon-bow">🎀</span></span><span class="box"></span>
+      </button>
+      <button class="btn" id="giftBtn">Open Your Final Surprise 🎁</button>
+    </div>
+    <footer data-text="footer"></footer>
+  </section>
+</main>
+
+<!-- FINAL REVEAL -->
+<div id="finale" hidden role="dialog" aria-modal="true" aria-label="Your final surprise">
+  <button class="close" id="finaleClose" aria-label="Close">✕</button>
+  <div class="finale-inner">
+    <figure class="hero"><img id="heroImg" alt="A special photograph"></figure>
+    <div class="final-msg" data-text="finalMessage"></div>
+    <p class="final-foot" data-text="footer"></p>
+    <button class="btn" id="again">Watch the magic again ✨</button>
+  </div>
+</div>
+
+<div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="close" aria-label="Close">✕</button>
+  <button class="prev" aria-label="Previous">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="next" aria-label="Next">›</button>
+</div>
+
+<div class="player glass" id="player" hidden>
+  <button class="music-toggle" aria-label="Play or pause music">♫</button>
+  <input class="volume" type="range" min="0" max="1" step="0.01" aria-label="Volume">
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- STUDIO (only for you: add #edit to the address) -->
+<button id="studioBtn" hidden>✎ Studio</button>
+<aside id="studio" hidden aria-label="Editing studio">
+  <header><h3>Studio</h3><button id="studioClose" aria-label="Close studio">✕</button></header>
+  <p class="status" id="status" aria-live="polite">Changes save in this browser.</p>
+
+  <h4>Gallery photos</h4>
+  <label class="file">+ Add photos<input type="file" id="addPhotos" accept="image/*" multiple></label>
+  <div id="photoList"></div>
+
+  <h4>Final surprise photo</h4>
+  <img id="finalPreview" alt="Final surprise preview">
+  <label class="file">Upload / replace<input type="file" id="finalPhoto" accept="image/*"></label>
+  <button class="small" id="finalRemove">Remove</button>
+
+  <h4>Background music</h4>
+  <p class="note" id="musicName"></p>
+  <label class="file">Upload a song<input type="file" id="musicFile" accept="audio/*"></label>
+  <button class="small" id="musicRemove">Use built-in music</button>
+
+  <h4>Messages</h4>
+  <div id="textFields"></div>
+
+  <h4>Publish</h4>
+  <p class="note">Photos saved here stay on <b>this device only</b>. To let Lovely see them, download <b>content.js</b>, replace the one in your website folder, then upload the folder.</p>
+  <button class="btn" id="exportBtn">⬇ Download content.js</button>
+  <button class="small" id="resetBtn">Discard my browser draft</button>
+</aside>
+
+<script src="content.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

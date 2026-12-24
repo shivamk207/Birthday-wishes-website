@@ -1,0 +1,4 @@
+/* Your published photos, music and messages live in this file.
+   Don't edit it by hand: use the Studio (#edit) and click "Download content.js",
+   then replace this file with the downloaded one. */
+window.LOVELY_CONTENT = null;
